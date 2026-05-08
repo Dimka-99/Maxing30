@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Месячный уход за лицом и телом</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #ffb6c1;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .day {
+      background: white;
+      margin-bottom: 10px;
+      padding: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .day:hover {
+      background: #ffe4e1;
+    }
+    .day h3 {
+      margin: 0;
+    }
+    .details {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Месячный уход за лицом и телом</h1>
+  <p>Пошаговый план на каждый день для видимых результатов</p>
+</header>
+
+<main id="days-container">
+</main>
+
+<script>
+const plan = [
+  {day: 1, face: "Очищение лица мягким гелем, легкий массаж.", body: "Легкая растяжка, увлажняющий крем на тело.", exercise: "5 минут дыхательной гимнастики."},
+  {day: 2, face: "Медово-йогуртовая маска на 15 минут.", body: "Скраб для всего тела.", exercise: "10 приседаний, 10 отжиманий."},
+  {day: 3, face: "Тонизирование и увлажнение кожи.", body: "Йога 15 минут.", exercise: "10 минут упражнений на пресс."},
+  {day: 4, face: "Легкий пилинг, массаж лица по круговым движениям.", body: "Контрастный душ.", exercise: "Прогулка 20 минут."},
+  {day: 5, face: "Маска из авокадо и меда.", body: "Растяжка 10 минут.", exercise: "10 приседаний, 10 выпадов."},
+  {day: 6, face: "Увлажнение и SPF-защита.", body: "Массаж тела с маслами.", exercise: "Легкая кардио 15 минут."},
+  {day: 7, face: "Скраб для губ, маска для кожи вокруг глаз.", body: "Расслабляющая ванна.", exercise: "Прогулка 20 минут."},
+  {day: 8, face: "Очищение, тонизирование, увлажнение.", body: "Скраб и увлажнение тела.", exercise: "5 минут планки."},
+  {day: 9, face: "Маска из огурца и алоэ 15 минут.", body: "Йога 15 минут.", exercise: "10 приседаний, 10 скручиваний."},
+  {day: 10, face: "Массаж лица с роликом или пальцами.", body: "Контрастный душ.", exercise: "Прогулка 25 минут."},
+  {day: 11, face: "Пилинг + увлажнение.", body: "Растяжка 10 минут.", exercise: "10 выпадов, 10 отжиманий."},
+  {day: 12, face: "Маска из банана и меда 15 минут.", body: "Скраб тела.", exercise: "Легкое кардио 15 минут."},
+  {day: 13, face: "Тоник и крем для лица.", body: "Массаж с маслами.", exercise: "5 минут планки и растяжка."},
+  {day: 14, face: "Легкий пилинг + маска для глаз.", body: "Йога 20 минут.", exercise: "Прогулка 30 минут."},
+  {day: 15, face: "Медовая маска на 15 минут.", body: "Скраб + увлажнение тела.", exercise: "10 приседаний, 10 выпадов."},
+  {day: 16, face: "Очищение, тонизирование, увлажнение.", body: "Контрастный душ.", exercise: "Кардио 20 минут."},
+  {day: 17, face: "Маска из глины 15 минут.", body: "Растяжка 15 минут.", exercise: "10 приседаний, 10 отжиманий."},
+  {day: 18, face: "Массаж лица с кремом или маслом.", body: "Скраб тела.", exercise: "Прогулка 30 минут."},
+  {day: 19, face: "Тоник и увлажняющий крем.", body: "Йога 20 минут.", exercise: "Упражнения на пресс 10 минут."},
+  {day: 20, face: "Скраб для лица + маска из меда.", body: "Массаж тела с маслами.", exercise: "Кардио 15 минут."},
+  {day: 21, face: "Очищение, тонизирование, увлажнение.", body: "Контрастный душ.", exercise: "Прогулка 30 минут."},
+  {day: 22, face: "Маска из огурца и йогурта.", body: "Растяжка 15 минут.", exercise: "10 приседаний, 10 скручиваний."},
+  {day: 23, face: "Массаж лица + крем.", body: "Скраб тела.", exercise: "Кардио 20 минут."},
+  {day: 24, face: "Тонизирование, увлажнение.", body: "Йога 20 минут.", exercise: "5 минут планки и растяжка."},
+  {day: 25, face: "Медовая маска на 15 минут.", body: "Массаж тела с маслами.", exercise: "Прогулка 30 минут."},
+  {day: 26, face: "Скраб + увлажняющая маска.", body: "Контрастный душ.", exercise: "10 приседаний, 10 выпадов."},
+  {day: 27, face: "Тоник и крем для лица.", body: "Растяжка 15 минут.", exercise: "Кардио 15 минут."},
+  {day: 28, face: "Маска из глины 15 минут.", body: "Скраб + увлажнение тела.", exercise: "Прогулка 30 минут."},
+  {day: 29, face: "Массаж лица с роликом.", body: "Йога 20 минут.", exercise: "10 приседаний, 10 отжиманий."},
+  {day: 30, face: "Очищение, тонизирование, увлажнение, маска для глаз.", body: "Расслабляющая ванна и массаж тела.", exercise: "Легкая кардио 20 минут."}
+];
+
+const container = document.getElementById('days-container');
+
+plan.forEach(item => {
+  const dayDiv = document.createElement('div');
+  dayDiv.className = 'day';
+  dayDiv.innerHTML = `
+    <h3>День ${item.day}</h3>
+    <div class="details">
+      <p><strong>Уход за лицом:</strong> ${item.face}</p>
+      <p><strong>Уход за телом:</strong> ${item.body}</p>
+      <p><strong>Упражнения:</strong> ${item.exercise}</p>
+    </div>
+  `;
+  dayDiv.addEventListener('click', () => {
+    const details = dayDiv.querySelector('.details');
+    details.style.display = details.style.display === 'block' ? 'none' : 'block';
+  });
+  container.appendChild(dayDiv);
+});
+</script>
+
+</body>
+</html>
